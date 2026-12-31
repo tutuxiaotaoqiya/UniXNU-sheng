@@ -51,7 +51,7 @@ jobs:
 
   images:
     if: ${{ !inputs.export_build_inputs }}
-    runs-on: macos-26-intel
+    runs-on: xcode-27
     timeout-minutes: 360
     env:
       UNIXNU_IPSW_JOBS: 16
@@ -166,10 +166,10 @@ jobs:
       - name: Select Xcode
         run: |
           XCODE_DEV=""
-          if [ -d "/Applications/Xcode_26.6.app/Contents/Developer" ]; then
-            XCODE_DEV="/Applications/Xcode_26.6.app/Contents/Developer"
+          if [ -d "/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer" ]; then
+            XCODE_DEV="/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer"
           else
-            LATEST_26=$(ls -d /Applications/Xcode_26.*.app 2>/dev/null | sort -V | tail -n 1 || true)
+            LATEST_26=$(ls -d /Applications/Xcode_27.*.app 2>/dev/null | sort -V | tail -n 1 || true)
             if [ -n "$LATEST_26" ] && [ -d "$LATEST_26/Contents/Developer" ]; then
               XCODE_DEV="$LATEST_26/Contents/Developer"
             elif [ -d "/Applications/Xcode.app/Contents/Developer" ]; then
